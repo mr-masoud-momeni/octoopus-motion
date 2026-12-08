@@ -8,7 +8,7 @@ echo رندر ريلز «وب‌سايتت تاريخ انقضا داره؟» ب
 echo لطفاً تا پايان رندر پنجره را نبند.
 echo.
 
-node scripts\render.mjs --html ..\projects\continuous-website-improvement\reel.html --video --mux-audio --sfx --out continuous-website-improvement.mp4
+node scripts\render.mjs --html ..\projects\continuous-website-improvement\reel.html --video --mux-audio --sfx --out continuous-website-improvement-with-sfx.mp4
 
 echo.
 if errorlevel 1 (
