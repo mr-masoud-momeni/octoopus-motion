@@ -10,7 +10,7 @@ https://octoopus.ir/continuous-website-improvement/
 ## رندر در ویندوز
 پیش‌نیازها: Node.js، Chrome و FFmpeg در PATH.
 از همین پوشه `render.bat` را اجرا کن. خروجی در این مسیر ساخته می‌شود:
-`octo-reels/template/out/continuous-website-improvement.mp4`
+`octo-reels/template/out/continuous-website-improvement-with-sfx.mp4`
 
 یا از پوشه `octo-reels/template` اجرا کن:
 ```bash
