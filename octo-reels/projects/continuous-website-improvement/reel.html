@@ -173,6 +173,15 @@ body{direction:rtl}
     loop.style.opacity=fade(t,21,24,.5).toFixed(3);
   };
   window.renderAt(0);
+  // باز کردن مستقیم فایل در مرورگر = پیش‌نمایش خودکار؛ رندرر با ?render=1 فریم‌ها را دستی کنترل می‌کند.
+  if (!new URLSearchParams(location.search).has("render")) {
+    const started = performance.now();
+    const preview = () => {
+      window.renderAt(((performance.now() - started) / 1000) % D);
+      requestAnimationFrame(preview);
+    };
+    requestAnimationFrame(preview);
+  }
   window.__ready=true;
 })();
 </script>
