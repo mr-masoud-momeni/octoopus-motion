@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080, initial-scale=1">
+<title>وب‌سایتت تاریخ انقضا داره؟ | Octoopus</title>
+<link rel="stylesheet" href="../../template/fonts.css">
+<style>
+:root{--navy:#0A192F;--navy2:#142B4D;--cyan:#41FAF1;--white:#F5F8FF;--muted:#AAB8CC;--red:#FF647C;--yellow:#FFC86B}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--navy);color:var(--white);font-family:Vazirmatn,sans-serif}
+body{direction:rtl}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#173451 0%,var(--navy) 62%)}
+#stage:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:72px 72px;mask-image:linear-gradient(to bottom,transparent,#000 20%,#000 82%,transparent)}
+.glow{position:absolute;width:700px;height:700px;border-radius:50%;filter:blur(100px);background:#41faf11a;left:190px;top:480px}
+.noise{position:absolute;inset:0;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+.brand{position:absolute;top:82px;right:80px;font-size:26px;font-weight:800;letter-spacing:1px;color:var(--cyan)}
+.brand:before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--cyan);margin-left:14px;box-shadow:0 0 20px #41faf1}
+.progress{position:absolute;top:105px;left:80px;width:210px;height:5px;background:#ffffff20;border-radius:8px;overflow:hidden}
+#progressFill{height:100%;width:0;background:var(--cyan);transform-origin:right}
+.scene{position:absolute;inset:0;opacity:0;pointer-events:none}
+.kicker{font-size:25px;color:var(--cyan);font-weight:700;letter-spacing:.3px}
+.headline{font-size:76px;line-height:1.45;font-weight:900;letter-spacing:-2px}
+.accent{color:var(--cyan)}
+.muted{color:var(--muted)}
+.center{text-align:center}
+#hook .copy{position:absolute;top:270px;left:70px;right:70px;text-align:center}
+#hook .headline{margin:30px 0 0}
+#hook .sub{font-size:31px;color:var(--muted);margin-top:24px}
+.heroSite{position:absolute;top:900px;left:210px;width:660px;height:420px;border:2px solid #41faf15c;border-radius:30px;background:linear-gradient(145deg,#193a58,#0d2139);box-shadow:0 35px 100px #0007;transform-origin:center}
+.browserbar{height:64px;border-bottom:1px solid #ffffff20;display:flex;align-items:center;padding:0 26px;gap:10px}
+.dot{width:12px;height:12px;border-radius:50%;background:#ffffff55}
+.url{margin-right:20px;color:#93a6bc;font-size:17px;direction:ltr}
+.sitebody{padding:42px 38px;display:grid;grid-template-columns:1fr 180px;gap:28px}
+.skeletons span{display:block;height:18px;border-radius:8px;background:#ffffff18;margin-bottom:18px}
+.skeletons span:nth-child(2){width:82%}.skeletons span:nth-child(3){width:60%}
+.siteTile{height:170px;border-radius:18px;background:linear-gradient(135deg,#41faf133,#ffffff08);border:1px solid #41faf144;display:grid;place-items:center}
+.siteTile svg{width:90px;height:90px}
+.hourglass{position:absolute;top:1370px;left:450px;width:180px;height:180px;display:grid;place-items:center}
+.hourglass svg{width:150px;height:150px;filter:drop-shadow(0 0 24px #41faf155)}
+#wear .copy{position:absolute;top:180px;left:70px;right:70px;text-align:center}
+#wear .headline{font-size:66px;margin:20px 0}
+#wear .sub{font-size:29px;color:var(--muted)}
+.issue{position:absolute;left:95px;right:95px;height:150px;border-radius:24px;background:linear-gradient(110deg,#ffffff12,#ffffff06);border:1px solid #ffffff24;display:flex;align-items:center;padding:24px 30px;gap:25px;box-shadow:0 18px 50px #0003}
+.issue .ico{width:82px;height:82px;border-radius:22px;display:grid;place-items:center;background:#ff647c18;border:1px solid #ff647c55;color:var(--red);font-size:40px;font-weight:900}
+.issue .label{font-size:32px;font-weight:800}
+.issue .detail{font-size:21px;color:var(--muted);margin-top:4px}
+#issue1{top:650px}#issue2{top:835px}#issue3{top:1020px}#issue4{top:1205px}
+#wear .foot{position:absolute;top:1480px;left:100px;right:100px;text-align:center;font-size:27px;color:var(--yellow);font-weight:700}
+#cycle .copy{position:absolute;top:145px;left:70px;right:70px;text-align:center}
+#cycle .headline{font-size:65px;margin:16px 0}
+.steps{position:absolute;top:560px;left:110px;right:110px;display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.step{height:270px;border:1px solid #41faf155;border-radius:28px;background:linear-gradient(145deg,#183954,#10263f);padding:30px;position:relative;overflow:hidden}
+.step:after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;background:#41faf112;left:-60px;bottom:-80px}
+.stepNum{font-size:22px;color:var(--cyan);font-weight:800}
+.stepTitle{font-size:37px;font-weight:900;margin-top:24px}
+.stepDesc{font-size:22px;color:var(--muted);margin-top:10px}
+.stepIcon{position:absolute;left:28px;top:26px;width:54px;height:54px;border-radius:16px;background:#41faf11a;color:var(--cyan);display:grid;place-items:center;font-size:26px}
+.loop{position:absolute;top:1190px;left:340px;width:400px;height:150px;border:3px dashed #41faf177;border-top-color:transparent;border-radius:50%;display:grid;place-items:center;color:var(--cyan);font-size:26px;font-weight:800}
+.loop:after{content:"↻";font-size:60px;position:absolute;left:8px;bottom:-20px;background:var(--navy);padding:0 10px}
+#cycle .bottom{position:absolute;top:1450px;left:80px;right:80px;text-align:center;font-size:27px;color:var(--muted)}
+#end .copy{position:absolute;top:410px;left:80px;right:80px;text-align:center}
+#end .headline{font-size:75px;line-height:1.5;margin:0}
+#end .sub{font-size:31px;color:var(--muted);margin-top:38px;line-height:1.8}
+.cta{display:inline-flex;align-items:center;gap:16px;margin-top:78px;padding:24px 38px;border-radius:18px;background:var(--cyan);color:var(--navy);font-size:31px;font-weight:900;box-shadow:0 15px 55px #41faf133}
+.domain{font-size:28px;color:var(--cyan);direction:ltr;margin-top:28px;font-weight:700}
+.ring{position:absolute;width:540px;height:540px;border:1px solid #41faf126;border-radius:50%;left:270px;top:1050px}
+.ring:before,.ring:after{content:"";position:absolute;inset:35px;border:1px solid #41faf11c;border-radius:50%}
+.ring:after{inset:75px}
+.footer{position:absolute;bottom:72px;left:80px;right:80px;text-align:center;color:#71849d;font-size:18px;letter-spacing:2px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="glow"></div><div class="noise"></div>
+  <div class="brand">OCTOOPUS</div>
+  <div class="progress"><div id="progressFill"></div></div>
+
+  <section id="hook" class="scene">
+    <div class="copy">
+      <div class="kicker">یه سؤال مهم برای صاحبای کسب‌وکار</div>
+      <h1 class="headline">وب‌سایتت<br><span class="accent">تاریخ انقضا</span> داره؟</h1>
+      <div class="sub">از روز اول، زمان به ضررشه...</div>
+    </div>
+    <div class="heroSite" id="heroSite">
+      <div class="browserbar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="url">your-business.com</span></div>
+      <div class="sitebody">
+        <div class="skeletons"><span style="height:28px;width:90%"></span><span></span><span></span><span style="width:72%"></span><span style="width:45%"></span></div>
+        <div class="siteTile"><svg viewBox="0 0 100 100" fill="none"><rect x="12" y="12" width="76" height="76" rx="14" stroke="#41FAF1" stroke-width="3"/><path d="M25 67l17-19 12 12 10-13 12 20" stroke="#41FAF1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="36" cy="34" r="7" fill="#41FAF1"/></svg></div>
+      </div>
+    </div>
+    <div class="hourglass" id="hourglass"><svg viewBox="0 0 120 120" fill="none"><path d="M30 12h60M30 108h60M38 14c0 25 9 30 22 46-13 16-22 21-22 46M82 14c0 25-9 30-22 46 13 16 22 21 22 46" stroke="#41FAF1" stroke-width="5" stroke-linecap="round"/><path d="M47 75h26L60 90 47 75Z" fill="#41FAF1" opacity=".8"/><path d="M48 30h24L60 43 48 30Z" fill="#41FAF1" opacity=".35"/></svg></div>
+  </section>
+
+  <section id="wear" class="scene">
+    <div class="copy">
+      <div class="kicker">فرسودگی همیشه با خرابی شروع نمی‌شه</div>
+      <h2 class="headline">شاید هنوز کار کنه...<br><span class="accent">اما مثل قبل نه!</span></h2>
+      <div class="sub">مشکل‌ها آروم‌آروم جمع می‌شن:</div>
+    </div>
+    <div class="issue" id="issue1"><div class="ico">↘</div><div><div class="label">تصاویر سنگین</div><div class="detail">سرعت سایت پایین میاد</div></div></div>
+    <div class="issue" id="issue2"><div class="ico">404</div><div><div class="label">لینک‌های خراب</div><div class="detail">کاربر به مقصد نمی‌رسه</div></div></div>
+    <div class="issue" id="issue3"><div class="ico">⌁</div><div><div class="label">اطلاعات قدیمی</div><div class="detail">محتوا دیگه جواب مشتری رو نمی‌ده</div></div></div>
+    <div class="issue" id="issue4"><div class="ico">!</div><div><div class="label">مشکلات امنیتی</div><div class="detail">ریسک‌ها روی هم انباشته می‌شن</div></div></div>
+    <div class="foot">و ممکنه مدت‌ها متوجهشون نشی...</div>
+  </section>
+
+  <section id="cycle" class="scene">
+    <div class="copy">
+      <div class="kicker">راه‌حل؟ یه پروژه‌ی یک‌باره نیست</div>
+      <h2 class="headline">چرخه‌ی <span class="accent">بهبود مستمر</span></h2>
+      <div class="sub" style="font-size:28px;color:#AAB8CC">چهار قدم ساده، که باید تکرار بشن</div>
+    </div>
+    <div class="steps">
+      <div class="step" id="step1"><div class="stepNum">01</div><div class="stepIcon">⌕</div><div class="stepTitle">بررسی</div><div class="stepDesc">وضعیت سایت رو بشناس</div></div>
+      <div class="step" id="step2"><div class="stepNum">02</div><div class="stepIcon">↗</div><div class="stepTitle">اولویت‌بندی</div><div class="stepDesc">مهم‌ترین تغییر رو انتخاب کن</div></div>
+      <div class="step" id="step3"><div class="stepNum">03</div><div class="stepIcon">⚙</div><div class="stepTitle">اصلاح</div><div class="stepDesc">تغییرات لازم رو اجرا کن</div></div>
+      <div class="step" id="step4"><div class="stepNum">04</div><div class="stepIcon">✓</div><div class="stepTitle">اندازه‌گیری</div><div class="stepDesc">نتیجه رو بسنج و دوباره شروع کن</div></div>
+    </div>
+    <div class="loop">و دوباره از اول</div>
+    <div class="bottom">هدف فقط داشتن سایت نیست؛ باید با کسب‌وکارت رشد کنه.</div>
+  </section>
+
+  <section id="end" class="scene">
+    <div class="ring"></div>
+    <div class="copy">
+      <div class="kicker">وب‌سایت خوب یعنی...</div>
+      <h2 class="headline">وب‌سایتی که<br><span class="accent">مدام بهتر می‌شه.</span></h2>
+      <div class="sub">وب‌سایتت رو رها نکن.<br>برای پایش و بهبودش با اکتوپوس در تماس باش.</div>
+      <div class="cta">درخواست مشاوره رایگان <span>←</span></div>
+      <div class="domain">octoopus.ir</div>
+    </div>
+  </section>
+  <div class="footer">WEB DEVELOPMENT · SECURITY · CONTINUOUS IMPROVEMENT</div>
+</div>
+<script>
+(() => {
+  const D = 30;
+  const $ = id => document.getElementById(id);
+  const clamp = n => Math.max(0,Math.min(1,n));
+  const ease = n => {n=clamp(n);return n*n*(3-2*n)};
+  const fade = (t,a,b,tail=.45) => ease((t-a)/.28)* (1-ease((t-(b-tail))/tail));
+  const set = (id,op,y=0,scale=1) => {const e=$(id);e.style.opacity=op.toFixed(3);e.style.transform=`translateY(${y.toFixed(1)}px) scale(${scale.toFixed(3)})`;};
+  const events = [
+    {name:"whoosh",t:.12},
+    {name:"tick",t:1.05},{name:"tick",t:2.05},{name:"tick",t:3.05},{name:"tick",t:4.05},
+    {name:"sweep",t:4.85},
+    {name:"pop",t:5.35},{name:"pop",t:6.95},{name:"pop",t:8.55},{name:"zap",t:10.15},
+    {name:"pop",t:10.2},{name:"sweep",t:12.85},
+    {name:"click",t:13.45},{name:"tick",t:15.65},{name:"tick",t:17.85},{name:"tick",t:20.05},
+    {name:"whoosh",t:23.65},{name:"ding",t:25.05}
+  ];
+  window.OCTO_META={duration:D};
+  window.OCTO_EVENTS=events;
+  window.renderAt = t => {
+    t=Math.max(0,Math.min(D,t));
+    $("progressFill").style.width=(t/D*100).toFixed(2)+"%";
+    set("hook",fade(t,0,5.25));
+    set("wear",fade(t,5,13.2));
+    set("cycle",fade(t,13,24));
+    set("end",fade(t,23.7,30,.55));
+    const h=$("heroSite");h.style.transform=`translateY(${Math.sin(t*1.6)*7}px) rotate(${(t*1.2)%2-1}deg) scale(${.98+ease(t/5)*.02})`;
+    $("hourglass").style.transform=`rotate(${Math.sin(t*2)*4}deg)`;
+    [1,2,3,4].forEach((n)=>{
+      const start=5.2+(n-1)*1.6;
+      set("issue"+n,fade(t,start,start+2.2,.35),24*(1-ease((t-start)/.35)),1);
+    });
+    [1,2,3,4].forEach((n)=>{
+      const start=13.35+(n-1)*2.1;
+      set("step"+n,fade(t,start,start+2.8,.4),30*(1-ease((t-start)/.4)),1);
+    });
+    const loop=$("cycle").querySelector(".loop");
+    loop.style.opacity=fade(t,21,24,.5).toFixed(3);
+  };
+  window.renderAt(0);
+  window.__ready=true;
+})();
+</script>
+</body>
+</html>
