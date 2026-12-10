@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Octoopus · Website Showcase</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#0A192F}
+#stage{position:absolute;left:50%;top:0;margin-left:-540px;width:1080px;height:1920px;overflow:hidden;background:#0A192F;isolation:isolate}
+#scene{position:absolute;inset:0;width:1080px;height:1920px;background-image:url("../showcase/background.png");background-repeat:no-repeat;background-size:1080px 1920px;background-position:0 0}
+.screen-video{position:absolute;left:0;top:0;display:block;object-fit:contain;background:#fff;transform-origin:0 0;will-change:transform}
+/* Clip the mobile recording to the rounded glass area, not the phone bezel. */
+#desktop{width:660px;height:458.33px;object-fit:fill;transform:matrix3d(1.11662206,0.11177037,0,0.00011866798,0.02107902,1.0565739,0,-0.00003055101,0,0,1,0,118.21466525,752.15311005,0,1)}
+#mobile{display:none;width:143px;height:345px;border-radius:37px;clip-path:inset(0 round 37px);object-fit:cover;object-position:right top;transform:matrix3d(1.03518283,-0.09200055,0,-0.00010128590,-0.02148925,1.12937910,0,-0.00000177390,0,0,1,0,868.82040383,908.32535885,0,1)}
+#status{position:absolute;left:18px;bottom:18px;color:rgba(255,255,255,.55);font:10px Arial,sans-serif;letter-spacing:1px;opacity:0}
+@media(max-width:700px){#stage{transform:scale(.5);transform-origin:top left}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="scene">
+    <video id="desktop" class="screen-video" muted playsinline preload="auto" src="../../projects/website-showcase/current/desktop.mp4"></video>
+    <video id="mobile" class="screen-video" muted playsinline preload="auto" src="../../projects/website-showcase/current/mobile.mp4"></video>
+  </div>
+  <div id="status">OCTOOPUS · WEB DEVELOPMENT</div>
+</div>
+<script>
+(() => {
+  const desktop=document.getElementById("desktop");
+  const mobile=document.getElementById("mobile");
+  const status=document.getElementById("status");
+  const fps=30;
+  const ready=video=>new Promise((resolve,reject)=>{
+    if(video.readyState>=1&&Number.isFinite(video.duration))return resolve();
+    video.addEventListener("loadedmetadata",resolve,{once:true});
+    video.addEventListener("error",()=>reject(new Error("ویدئو پیدا نشد: "+video.currentSrc)),{once:true});
+  });
+  const seek=async(video,time)=>{
+    const safe=Math.max(0,Math.min(time,Math.max(0,video.duration-1/fps)));
+    if(Math.abs(video.currentTime-safe)>0.001){
+      await new Promise((resolve,reject)=>{
+        const done=()=>{cleanup();resolve()};
+        const fail=()=>{cleanup();reject(new Error("خطا در خواندن فریم ویدئو"))};
+        const cleanup=()=>{video.removeEventListener("seeked",done);video.removeEventListener("error",fail)};
+        video.addEventListener("seeked",done,{once:true});
+        video.addEventListener("error",fail,{once:true});
+        video.currentTime=safe;
+      });
+    }
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+  };
+  window.__ready=false;
+  window.__readyError=null;
+  window.__readyPromise=Promise.all([ready(desktop),ready(mobile)]).then(async()=>{
+    const desktopDuration=desktop.duration,mobileDuration=mobile.duration;
+    if(!Number.isFinite(desktopDuration)||!Number.isFinite(mobileDuration))throw new Error("مدت یکی از ویدئوها قابل تشخیص نیست.");
+    await seek(desktop,0);await seek(mobile,0);
+    window.OCTO_META={duration:desktopDuration,desktopDuration,mobileDuration:0};
+    status.textContent="DESKTOP "+desktopDuration.toFixed(1)+"s / MOBILE "+mobileDuration.toFixed(1)+"s";
+    window.__ready=true;
+  }).catch(error=>{
+    window.__readyError=error.message;status.textContent=error.message;
+    window.OCTO_META={duration:1};window.__ready=true;
+  });
+  // Keep the active video playing continuously. Pausing after every decoded
+  // frame can stall requestVideoFrameCallback in headless Chrome.
+  let sequentialVideo=null;
+  window.renderNextFrame=async()=>{
+    await window.__readyPromise;
+    const d=window.OCTO_META.desktopDuration||0;
+    const nextTime=(window.__renderFrameIndex||0)/fps;
+    const target=nextTime<d?desktop:mobile;
+    if(target!==sequentialVideo){
+      if(sequentialVideo)sequentialVideo.pause();
+      sequentialVideo=target;
+    }
+    await new Promise((resolve,reject)=>{
+      let settled=false;
+      let callbackId=null;
+      const cleanup=()=>{
+        target.removeEventListener("error",fail);
+        clearTimeout(watchdog);
+      };
+      const finish=()=>{
+        if(settled)return;
+        settled=true;cleanup();resolve();
+      };
+      const fail=()=>{
+        if(settled)return;
+        settled=true;cleanup();reject(new Error("خطا در پخش فریم ویدئو: "+target.currentSrc));
+      };
+      const watchdog=setTimeout(()=>{
+        if(settled)return;
+        settled=true;cleanup();
+        reject(new Error("مهلت دریافت فریم ویدئو تمام شد؛ زمان ویدئو: "+target.currentTime.toFixed(2)));
+      },10000);
+      target.addEventListener("error",fail,{once:true});
+      if(typeof target.requestVideoFrameCallback==="function"){
+        callbackId=target.requestVideoFrameCallback(()=>finish());
+      }else{
+        target.addEventListener("timeupdate",finish,{once:true});
+      }
+      if(target.paused)target.play().catch(fail);
+    });
+    window.__renderFrameIndex=(window.__renderFrameIndex||0)+1;
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+  };
+  // Deterministic frame rendering: seek only the video visible at this timestamp.
+  // The inactive video stays frozen, avoiding needless seeks on every output frame.
+  window.renderAt=async time=>{
+    await window.__readyPromise;
+    const d=window.OCTO_META.desktopDuration||0;
+    desktop.pause();
+    mobile.pause();
+    await seek(desktop,Math.min(time,Math.max(0,d-1/fps)));
+  };
+  if(!new URLSearchParams(location.search).has("render")){
+    window.__readyPromise.then(async()=>{
+      if(window.__readyError)return;
+      const total=window.OCTO_META.duration,start=performance.now();
+      const play=async()=>{const t=Math.min((performance.now()-start)/1000,total);await window.renderAt(t);if(t<total)requestAnimationFrame(play)};
+      play();
+    });
+  }
+})();
+</script>
+</body>
+</html>
