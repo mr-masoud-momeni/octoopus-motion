@@ -63,31 +63,45 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0A192F}
     window.__readyError=error.message;status.textContent=error.message;
     window.OCTO_META={duration:1};window.__ready=true;
   });
-  // Sequential frame stepping for stable full-video rendering.
-  // Unlike renderAt(), this never performs a random seek for every output frame.
+  // Keep the active video playing continuously. Pausing after every decoded
+  // frame can stall requestVideoFrameCallback in headless Chrome.
   let sequentialVideo=null;
   window.renderNextFrame=async()=>{
     await window.__readyPromise;
     const d=window.OCTO_META.desktopDuration||0;
     const nextTime=(window.__renderFrameIndex||0)/fps;
     const target=nextTime<d?desktop:mobile;
-    const other=target===desktop?mobile:desktop;
     if(target!==sequentialVideo){
-      other.pause();
-      if(target===mobile)desktop.pause();
+      if(sequentialVideo)sequentialVideo.pause();
       sequentialVideo=target;
     }
     await new Promise((resolve,reject)=>{
       let settled=false;
-      const finish=()=>{if(settled)return;settled=true;target.pause();resolve();};
-      const fail=()=>{if(settled)return;settled=true;reject(new Error("خطا در پخش فریم ویدئو"));};
+      let callbackId=null;
+      const cleanup=()=>{
+        target.removeEventListener("error",fail);
+        clearTimeout(watchdog);
+      };
+      const finish=()=>{
+        if(settled)return;
+        settled=true;cleanup();resolve();
+      };
+      const fail=()=>{
+        if(settled)return;
+        settled=true;cleanup();reject(new Error("خطا در پخش فریم ویدئو: "+target.currentSrc));
+      };
+      const watchdog=setTimeout(()=>{
+        if(settled)return;
+        settled=true;cleanup();
+        reject(new Error("مهلت دریافت فریم ویدئو تمام شد؛ زمان ویدئو: "+target.currentTime.toFixed(2)));
+      },10000);
+      target.addEventListener("error",fail,{once:true});
       if(typeof target.requestVideoFrameCallback==="function"){
-        target.requestVideoFrameCallback(()=>finish());
+        callbackId=target.requestVideoFrameCallback(()=>finish());
       }else{
         target.addEventListener("timeupdate",finish,{once:true});
       }
-      target.addEventListener("error",fail,{once:true});
-      target.play().catch(fail);
+      if(target.paused)target.play().catch(fail);
     });
     window.__renderFrameIndex=(window.__renderFrameIndex||0)+1;
     await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
