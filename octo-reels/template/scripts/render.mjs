@@ -201,8 +201,9 @@ if (DUMP_TIMELINE) {
 
 async function shot(t, file) {
   // renderAt می‌تواند async باشد؛ برای ویدئوهای واقعی باید seek و decode کامل شود.
+  const renderExpression = mode === "video" ? "renderNextFrame()" : `renderAt(${t})`;
   await cdp.send("Runtime.evaluate",
-    { expression: `renderAt(${t})`, awaitPromise: true, returnByValue: true }, sessionId);
+    { expression: renderExpression, awaitPromise: true, returnByValue: true }, sessionId);
   await new Promise((r) => setTimeout(r, FAST ? 6 : 12));
   // گاهی اسکرین‌شات ناقص برمی‌گردد یا نوشتن روی دیسک ناقص انجام می‌شود؛
   // اگر فایل ناقص بود دوباره تلاش می‌کنیم
