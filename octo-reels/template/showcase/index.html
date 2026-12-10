@@ -4,145 +4,75 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Octoopus · Website Showcase</title>
-<link rel="stylesheet" href="../fonts.css">
 <style>
-:root{--ink:#142638;--navy:#0A192F;--cyan:#16BEB8;--paper:#F3F5F4;--muted:#667887;--line:#D9E0E2}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{width:100%;height:100%;overflow:hidden}
-body{background:#E9EDEB;font-family:"Vazirmatn",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-#stage{position:absolute;left:50%;top:0;margin-left:-540px;width:1080px;height:1920px;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 49%,#FFFFFF 0%,#F7F8F6 42%,#E9EEEC 100%);color:var(--ink)}
-#stage:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 0 49.8%,rgba(10,25,47,.025) 50%,transparent 50.2%),radial-gradient(ellipse at 50% 88%,rgba(22,190,184,.10),transparent 33%);pointer-events:none}
-.safe-guide{position:absolute;inset:150px 76px 330px;border:1px solid rgba(22,190,184,.0);pointer-events:none}
-.topline{position:absolute;top:174px;left:84px;right:84px;display:flex;justify-content:space-between;align-items:center;direction:ltr}
-.brand{display:flex;align-items:center;gap:12px;color:var(--navy);font:800 24px Arial,sans-serif;letter-spacing:3.5px}
-.brand-mark{width:12px;height:12px;border:2px solid var(--cyan);border-radius:50%;box-shadow:0 0 0 4px rgba(22,190,184,.12)}
-.topnote{font:700 13px Arial,sans-serif;letter-spacing:2.5px;color:#81909A}
-.heading{position:absolute;top:260px;left:82px;right:82px;text-align:center}
-.kicker{font:700 15px Arial,sans-serif;letter-spacing:4px;color:#159E99}
-h1{margin-top:20px;font-size:62px;line-height:1.35;font-weight:850;color:var(--navy)}
-.subtitle{margin-top:12px;font-size:25px;color:#687987;font-weight:400}
-.accent-line{width:58px;height:3px;border-radius:4px;background:var(--cyan);margin:23px auto 0}
-.stage-caption{position:absolute;top:440px;left:100px;right:100px;display:flex;align-items:center;justify-content:space-between;direction:ltr;color:#81909A;font:700 12px Arial,sans-serif;letter-spacing:2px}
-.stage-caption .live{display:flex;align-items:center;gap:9px;color:#4D6574}
-.live i{width:7px;height:7px;border-radius:50%;background:#21B8A7;box-shadow:0 0 0 4px rgba(33,184,167,.13)}
-.device-scene{position:absolute;top:490px;left:38px;width:1004px;height:650px;perspective:1800px}
-.laptop{position:absolute;left:50%;top:0;width:900px;height:640px;transform:translateX(-50%) scale(.88);transform-origin:top center;filter:drop-shadow(0 42px 38px rgba(27,45,57,.22))}
-.lid{position:absolute;left:50%;top:0;width:850px;height:535px;transform:translateX(-50%);padding:17px 17px 20px;border-radius:23px 23px 12px 12px;background:linear-gradient(145deg,#FDFEFE 0%,#9CAAB2 10%,#E5EAEC 18%,#75838D 100%);box-shadow:inset 0 1px 2px rgba(255,255,255,.95),inset 0 -2px 3px rgba(26,42,53,.28),0 0 0 1px rgba(67,83,94,.35)}
-.lid:before{content:"";position:absolute;top:7px;left:50%;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;background:#354653;box-shadow:0 0 0 2px rgba(50,66,77,.12)}
-.screen{width:100%;height:100%;overflow:hidden;border-radius:9px;background:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
-.screen video{display:block;width:100%;height:100%;object-fit:contain;background:#fff}
-.hinge{position:absolute;left:50%;top:529px;transform:translateX(-50%);width:845px;height:13px;border-radius:2px 2px 7px 7px;background:linear-gradient(180deg,#596A76,#C2CCD1 45%,#687985);box-shadow:0 3px 4px rgba(23,39,50,.22)}
-.base{position:absolute;left:50%;top:538px;transform:translateX(-50%) rotateX(58deg);transform-origin:top center;width:930px;height:175px;border-radius:8px 8px 32px 32px;background:linear-gradient(180deg,#DDE4E7 0%,#AAB7BE 35%,#7D8D97 84%,#52636E 100%);border:1px solid rgba(75,91,102,.45);box-shadow:inset 0 2px 3px rgba(255,255,255,.9),inset 0 -5px 8px rgba(29,46,57,.18)}
-.keyboard{position:absolute;left:50%;top:552px;transform:translateX(-50%) rotateX(58deg);transform-origin:top center;width:690px;height:82px;padding:8px 13px;display:grid;grid-template-columns:repeat(15,1fr);grid-template-rows:repeat(4,1fr);gap:5px 6px;z-index:2}
-.keyboard span{border-radius:3px;background:linear-gradient(180deg,#465762,#273944);box-shadow:0 1px 0 rgba(255,255,255,.55),0 2px 2px rgba(28,42,51,.24)}
-.keyboard span:nth-child(15n+1){opacity:.82}
-.trackpad{position:absolute;left:50%;top:660px;transform:translateX(-50%) rotateX(58deg);transform-origin:top center;width:170px;height:54px;border-radius:7px;border:1px solid rgba(76,92,102,.45);background:linear-gradient(145deg,rgba(233,239,241,.55),rgba(127,143,152,.22));z-index:2}
-.device-shadow{position:absolute;left:50%;top:620px;transform:translateX(-50%);width:850px;height:42px;border-radius:50%;background:rgba(35,54,67,.18);filter:blur(24px)}
-.mobile-section{position:absolute;top:1160px;left:120px;right:245px;height:310px;display:flex;align-items:center;justify-content:space-between;direction:ltr}
-.mobile-copy{direction:rtl;text-align:right;max-width:420px}
-.mobile-kicker{font:700 13px Arial,sans-serif;letter-spacing:2.5px;color:#159E99}
-.mobile-title{margin-top:14px;color:var(--navy);font-size:30px;font-weight:800}
-.mobile-desc{margin-top:8px;color:#6D7D89;font-size:19px;line-height:1.8}
-.phone{width:145px;padding:6px;border-radius:27px;background:linear-gradient(135deg,#FDFEFE,#82929D 35%,#263744 76%,#D9E0E3);border:1px solid #71818C;box-shadow:0 22px 40px rgba(26,43,54,.2),inset 0 1px 2px rgba(255,255,255,.9)}
-.phone-inner{position:relative;overflow:hidden;border-radius:21px;aspect-ratio:9/19.5;background:#fff}
-.phone-inner video{display:block;width:100%;height:100%;object-fit:contain;background:#fff}
-.phone-island{position:absolute;top:5px;left:50%;transform:translateX(-50%);width:52px;height:12px;border-radius:10px;background:#111B23;z-index:2}
-.phone-glass{position:absolute;inset:0;pointer-events:none;border-radius:21px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
-.footer{position:absolute;left:84px;right:150px;top:1490px;padding-top:22px;border-top:1px solid #D6DEDF;display:flex;align-items:center;justify-content:space-between;direction:ltr;color:#82919A;font:700 12px Arial,sans-serif;letter-spacing:2px}
-.footer strong{color:#159E99}
-.status{position:absolute;left:84px;top:1535px;color:#9AA6AC;font:10px Arial,sans-serif;letter-spacing:1px}
+html,body{width:100%;height:100%;overflow:hidden;background:#0A192F}
+#stage{position:absolute;left:50%;top:0;margin-left:-540px;width:1080px;height:1920px;overflow:hidden;background:#0A192F;isolation:isolate}
+#scene{position:absolute;inset:0;width:1080px;height:1920px;background-image:url("./background.png");background-repeat:no-repeat;background-size:1080px 1920px;background-position:-80px 0}
+.screen-video{position:absolute;left:0;top:0;display:block;object-fit:contain;background:#fff;transform-origin:0 0;will-change:transform}
+#desktop{width:702.32px;height:498.0px;transform:matrix3d(1.0424884381,0.0539009471,0,0.0000516477,0.0224652498,0.9741290597,0,-0.0000196479,0,0,1,0,42.0192260742,784.0384521484,0,1)}
+#mobile{width:159.67px;height:408.0px;transform:matrix3d(0.8965824643,-0.0992632868,0,-0.0000963051,-0.1041956619,0.8688379123,0,-0.0000970608,0,0,1,0,833.8461303711,947.5961303711,0,1)}
+#status{position:absolute;left:18px;bottom:18px;color:rgba(255,255,255,.55);font:10px Arial,sans-serif;letter-spacing:1px;opacity:0}
 @media(max-width:700px){#stage{transform:scale(.5);transform-origin:top left}}
 </style>
 </head>
 <body>
 <div id="stage">
-  <div class="safe-guide"></div>
-  <div class="topline">
-    <div class="brand"><span class="brand-mark"></span><span>OCTOOPUS</span></div>
-    <div class="topnote">WEB DESIGN & DEVELOPMENT</div>
+  <div id="scene">
+    <video id="desktop" class="screen-video" muted playsinline preload="auto" src="../../projects/website-showcase/current/desktop.mp4"></video>
+    <video id="mobile" class="screen-video" muted playsinline preload="auto" src="../../projects/website-showcase/current/mobile.mp4"></video>
   </div>
-  <header class="heading">
-    <div class="kicker">SELECTED DIGITAL WORK · 01</div>
-    <h1 id="project-title">طراحی و توسعه وب‌سایت</h1>
-    <p class="subtitle" id="project-subtitle">تجربه‌ای دقیق، در تمام صفحه‌ها</p>
-    <div class="accent-line"></div>
-  </header>
-  <div class="stage-caption"><span>DESKTOP EXPERIENCE</span><span class="live"><i></i> LIVE WEBSITE PREVIEW</span></div>
-  <main>
-    <section class="device-scene">
-      <div class="device-shadow"></div>
-      <div class="laptop">
-        <div class="lid"><div class="screen"><video id="desktop" muted playsinline preload="auto" src="../../projects/website-showcase/current/desktop.mp4"></video></div></div>
-        <div class="hinge"></div>
-        <div class="base"></div>
-        <div class="keyboard"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-        <div class="trackpad"></div>
-      </div>
-    </section>
-    <section class="mobile-section">
-      <div class="mobile-copy">
-        <div class="mobile-kicker">RESPONSIVE EXPERIENCE</div>
-        <div class="mobile-title">نسخه موبایل، با همان دقت</div>
-        <div class="mobile-desc">طراحی هماهنگ و تجربه‌ای روان<br>از نمایشگر بزرگ تا کوچک</div>
-      </div>
-      <div class="phone">
-        <div class="phone-inner"><span class="phone-island"></span><video id="mobile" muted playsinline preload="auto" src="../../projects/website-showcase/current/mobile.mp4"></video><span class="phone-glass"></span></div>
-      </div>
-    </section>
-  </main>
-  <footer class="footer"><span>DESIGNED & DEVELOPED BY <strong> OCTOOPUS</strong></span><span>OCTOOPUS.IR</span></footer>
-  <div class="status" id="status">OCTOOPUS · WEB DEVELOPMENT</div>
+  <div id="status">OCTOOPUS · WEB DEVELOPMENT</div>
 </div>
 <script>
 (() => {
-  const desktop = document.getElementById("desktop");
-  const mobile = document.getElementById("mobile");
-  const status = document.getElementById("status");
-  const fps = 30;
-  const ready = video => new Promise((resolve, reject) => {
-    if (video.readyState >= 1 && Number.isFinite(video.duration)) return resolve();
-    video.addEventListener("loadedmetadata", resolve, {once:true});
-    video.addEventListener("error", () => reject(new Error("ویدئو پیدا نشد: " + video.currentSrc)), {once:true});
+  const desktop=document.getElementById("desktop");
+  const mobile=document.getElementById("mobile");
+  const status=document.getElementById("status");
+  const fps=30;
+  const ready=video=>new Promise((resolve,reject)=>{
+    if(video.readyState>=1&&Number.isFinite(video.duration))return resolve();
+    video.addEventListener("loadedmetadata",resolve,{once:true});
+    video.addEventListener("error",()=>reject(new Error("ویدئو پیدا نشد: "+video.currentSrc)),{once:true});
   });
-  const seek = async (video, time) => {
-    const safeTime = Math.max(0, Math.min(time, Math.max(0, video.duration - 1/fps)));
-    if (Math.abs(video.currentTime - safeTime) > 0.001) {
-      await new Promise((resolve, reject) => {
-        const done = () => { cleanup(); resolve(); };
-        const fail = () => { cleanup(); reject(new Error("خطا در خواندن فریم ویدئو")); };
-        const cleanup = () => { video.removeEventListener("seeked", done); video.removeEventListener("error", fail); };
-        video.addEventListener("seeked", done, {once:true});
-        video.addEventListener("error", fail, {once:true});
-        video.currentTime = safeTime;
+  const seek=async(video,time)=>{
+    const safe=Math.max(0,Math.min(time,Math.max(0,video.duration-1/fps)));
+    if(Math.abs(video.currentTime-safe)>0.001){
+      await new Promise((resolve,reject)=>{
+        const done=()=>{cleanup();resolve()};
+        const fail=()=>{cleanup();reject(new Error("خطا در خواندن فریم ویدئو"))};
+        const cleanup=()=>{video.removeEventListener("seeked",done);video.removeEventListener("error",fail)};
+        video.addEventListener("seeked",done,{once:true});
+        video.addEventListener("error",fail,{once:true});
+        video.currentTime=safe;
       });
     }
-    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
   };
-  window.__ready = false;
-  window.__readyError = null;
-  window.__readyPromise = Promise.all([ready(desktop), ready(mobile)]).then(async () => {
-    const desktopDuration = desktop.duration;
-    const mobileDuration = mobile.duration;
-    if (!Number.isFinite(desktopDuration) || !Number.isFinite(mobileDuration)) throw new Error("مدت یکی از ویدئوها قابل تشخیص نیست.");
-    await seek(desktop, 0); await seek(mobile, 0);
-    window.OCTO_META = {duration: desktopDuration + mobileDuration, desktopDuration, mobileDuration};
-    status.textContent = "DESKTOP " + desktopDuration.toFixed(1) + "s / MOBILE " + mobileDuration.toFixed(1) + "s";
-    window.__ready = true;
-  }).catch(error => {
-    window.__readyError = error.message; status.textContent = error.message;
-    window.OCTO_META = {duration:1}; window.__ready = true;
+  window.__ready=false;
+  window.__readyError=null;
+  window.__readyPromise=Promise.all([ready(desktop),ready(mobile)]).then(async()=>{
+    const desktopDuration=desktop.duration,mobileDuration=mobile.duration;
+    if(!Number.isFinite(desktopDuration)||!Number.isFinite(mobileDuration))throw new Error("مدت یکی از ویدئوها قابل تشخیص نیست.");
+    await seek(desktop,0);await seek(mobile,0);
+    window.OCTO_META={duration:desktopDuration+mobileDuration,desktopDuration,mobileDuration};
+    status.textContent="DESKTOP "+desktopDuration.toFixed(1)+"s / MOBILE "+mobileDuration.toFixed(1)+"s";
+    window.__ready=true;
+  }).catch(error=>{
+    window.__readyError=error.message;status.textContent=error.message;
+    window.OCTO_META={duration:1};window.__ready=true;
   });
-  window.renderAt = async time => {
+  window.renderAt=async time=>{
     await window.__readyPromise;
-    const d = window.OCTO_META.desktopDuration || 0;
-    if (time < d) { await seek(desktop,time); await seek(mobile,0); }
-    else { await seek(desktop,Math.max(0,d-1/fps)); await seek(mobile,time-d); }
+    const d=window.OCTO_META.desktopDuration||0;
+    if(time<d){await seek(desktop,time);await seek(mobile,0)}
+    else{await seek(desktop,Math.max(0,d-1/fps));await seek(mobile,time-d)}
   };
-  if (!new URLSearchParams(location.search).has("render")) {
-    window.__readyPromise.then(async () => {
-      if (window.__readyError) return;
+  if(!new URLSearchParams(location.search).has("render")){
+    window.__readyPromise.then(async()=>{
+      if(window.__readyError)return;
       const total=window.OCTO_META.duration,start=performance.now();
-      const play=async()=>{const t=Math.min((performance.now()-start)/1000,total);await window.renderAt(t);if(t<total)requestAnimationFrame(play);};
+      const play=async()=>{const t=Math.min((performance.now()-start)/1000,total);await window.renderAt(t);if(t<total)requestAnimationFrame(play)};
       play();
     });
   }
