@@ -80,7 +80,7 @@ class CDP {
           this.pending.delete(id);
           reject(new Error("timeout: " + method));
         }
-      }, 30000);
+      }, 120000);
     });
   }
 }
