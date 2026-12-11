@@ -29,7 +29,8 @@ const flag = (name, fallback = null) => {
   const i = argv.indexOf("--" + name);
   return i > -1 ? (argv[i + 1] && !argv[i + 1].startsWith("--") ? argv[i + 1] : true) : fallback;
 };
-const W = 1080, H = 1920;
+const W = parseInt(flag("width", "1080"), 10);
+const H = parseInt(flag("height", "1920"), 10);
 const FPS = parseInt(flag("fps", "30"), 10);
 const PORT = 9333 + Math.floor(Math.random() * 400);
 const mode = argv.includes("--stills") ? "stills" : "video";
