@@ -9,7 +9,7 @@
 html,body{width:100%;height:100%;overflow:hidden;background:#0A192F}
 #stage{position:absolute;left:50%;top:0;margin-left:-540px;width:1080px;height:1920px;overflow:hidden;background:#0A192F;isolation:isolate}
 #scene{position:absolute;inset:0;width:1080px;height:1920px;background:#0A192F url("./background.png") no-repeat 0 0 / 1080px 1920px}
-#screen{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block;object-fit:fill;transform-origin:0 0;will-change:transform;background:#fff}
+#screen{position:absolute;left:241px;top:263px;width:600px;height:1379px;display:block;object-fit:fill;background:#fff;border-radius:60px;clip-path:inset(0 round 60px)}
 @media(max-width:700px){#stage{transform:scale(.5);transform-origin:top left}}
 </style>
 </head>
@@ -18,47 +18,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0A192F}
 <script>
 (() => {
   const video=document.getElementById("screen");
-  const fps=30, W=1080, H=1920;
-
-  // چهار گوشه محدوده شیشه نمایشگر را از روی background.png در Photoshop وارد کن.
-  // ترتیب: بالا-چپ، بالا-راست، پایین-راست، پایین-چپ؛ واحد: پیکسل از گوشه تصویر.
-  // این مقادیر صرفاً نمونه‌اند و باید با مختصات تصویر نهایی جایگزین شوند.
-  const corners = [
-    {x:250,y:500},
-    {x:830,y:500},
-    {x:830,y:1450},
-    {x:250,y:1450}
-  ];
-
-  function solve(A,b){
-    const n=b.length;
-    for(let i=0;i<n;i++){
-      let max=i;
-      for(let r=i+1;r<n;r++)if(Math.abs(A[r][i])>Math.abs(A[max][i]))max=r;
-      [A[i],A[max]]=[A[max],A[i]];[b[i],b[max]]=[b[max],b[i]];
-      const pivot=A[i][i];
-      if(Math.abs(pivot)<1e-10)throw new Error("مختصات چهار گوشه معتبر نیست.");
-      for(let j=i;j<n;j++)A[i][j]/=pivot;b[i]/=pivot;
-      for(let r=0;r<n;r++)if(r!==i){
-        const f=A[r][i];
-        for(let j=i;j<n;j++)A[r][j]-=f*A[i][j];
-        b[r]-=f*b[i];
-      }
-    }
-    return b;
-  }
-  function applyPerspective(points){
-    const src=[[0,0],[1,0],[1,1],[0,1]], A=[], b=[];
-    for(let i=0;i<4;i++){
-      const [u,v]=src[i],{x,y}=points[i];
-      A.push([u,v,1,0,0,0,-u*x,-v*x]);b.push(x);
-      A.push([0,0,0,u,v,1,-u*y,-v*y]);b.push(y);
-    }
-    const [a,c,e,b1,d,f,p,q]=solve(A,b);
-    video.style.transform=`matrix3d(${a/W},${b1/W},0,${p/W},${c/H},${d/H},0,${q/H},0,0,1,0,${e},${f},0,1)`;
-  }
-  applyPerspective(corners);
-
+  const fps=30;
   const ready=()=>new Promise((resolve,reject)=>{
     if(video.readyState>=1&&Number.isFinite(video.duration))return resolve();
     video.addEventListener("loadedmetadata",resolve,{once:true});
@@ -78,7 +38,6 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0A192F}
     }
     await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
   };
-
   window.__ready=false;window.__readyError=null;
   window.__readyPromise=ready().then(async()=>{
     window.OCTO_META={duration:video.duration};
