@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=1080, initial-scale=1">
+<title>هنوز اینماد نداری؟ | Octoopus</title>
+<link rel="stylesheet" href="../../template/fonts.css">
+<style>
+:root{--navy:#0A192F;--navy2:#142B4D;--cyan:#41FAF1;--white:#F5F8FF;--muted:#AAB8CC;--gold:#FFC86B;--red:#FF7185}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--navy);color:var(--white);font-family:Vazirmatn,sans-serif}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#173b58 0%,var(--navy) 68%)}
+#stage:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:72px 72px;mask-image:linear-gradient(transparent,#000 18%,#000 85%,transparent)}
+.glow{position:absolute;width:680px;height:680px;border-radius:50%;filter:blur(110px);background:#41faf11c;left:200px;top:570px}
+.brand{position:absolute;top:78px;right:80px;font-size:26px;font-weight:900;color:var(--cyan);letter-spacing:1px}
+.brand:before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--cyan);margin-left:14px;box-shadow:0 0 20px var(--cyan)}
+.progress{position:absolute;top:105px;left:80px;width:210px;height:5px;background:#ffffff20;border-radius:8px;overflow:hidden}
+#progressFill{height:100%;width:0;background:var(--cyan)}
+.scene{position:absolute;inset:0;opacity:0}
+.kicker{font-size:26px;color:var(--cyan);font-weight:800}
+.headline{font-size:76px;line-height:1.45;font-weight:950;letter-spacing:-2px}
+.accent{color:var(--cyan)} .gold{color:var(--gold)} .muted{color:var(--muted)}
+.center{text-align:center}
+#hook .copy{position:absolute;top:240px;left:70px;right:70px;text-align:center}
+#hook .headline{margin:30px 0 0}
+#hook .sub{font-size:30px;color:var(--muted);margin-top:22px}
+.barrier{position:absolute;top:900px;left:150px;width:780px;height:440px;border:2px solid #ffc86b77;border-radius:34px;background:linear-gradient(145deg,#ffc86b12,#ffffff06);box-shadow:0 35px 100px #0006;display:grid;place-items:center;transform-origin:center}
+.seal{width:230px;height:230px;border:8px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:52px;font-weight:900;box-shadow:0 0 65px #ffc86b33}
+.barrierLabel{position:absolute;bottom:48px;font-size:35px;font-weight:900;color:var(--gold)}
+.blockLine{position:absolute;top:1450px;left:190px;right:190px;text-align:center;font-size:28px;color:var(--muted)}
+#split .copy{position:absolute;top:230px;left:70px;right:70px;text-align:center}
+#split .headline{font-size:68px;margin:22px 0}
+.compare{position:absolute;top:770px;left:100px;right:100px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.compareCard{height:440px;border-radius:30px;border:1px solid #41faf155;background:linear-gradient(145deg,#193a58,#10243b);padding:30px;position:relative;text-align:center}
+.compareCard.dim{border-color:#ffc86b66}
+.cardIcon{width:130px;height:130px;border-radius:32px;background:#41faf11a;border:1px solid #41faf155;margin:18px auto 28px;display:grid;place-items:center;color:var(--cyan);font-size:65px}
+.dim .cardIcon{background:#ffc86b12;border-color:#ffc86b55;color:var(--gold)}
+.cardTitle{font-size:37px;font-weight:900}
+.cardDesc{font-size:23px;color:var(--muted);margin-top:15px;line-height:1.8}
+#split .bottom{position:absolute;top:1310px;left:100px;right:100px;text-align:center;font-size:29px;color:var(--muted)}
+#flow .copy{position:absolute;top:170px;left:65px;right:65px;text-align:center}
+#flow .headline{font-size:65px;margin:18px 0}
+.flowSteps{position:absolute;top:610px;left:125px;right:125px;display:flex;flex-direction:column;gap:28px}
+.flowStep{height:190px;border:1px solid #41faf155;border-radius:26px;background:linear-gradient(110deg,#193a58,#10243b);display:flex;align-items:center;padding:25px 35px;gap:30px;box-shadow:0 20px 55px #0003;position:relative}
+.flowIcon{width:112px;height:112px;border-radius:25px;background:#41faf11b;border:1px solid #41faf155;display:grid;place-items:center;color:var(--cyan);font-size:53px;flex-shrink:0}
+.flowTitle{font-size:35px;font-weight:900}
+.flowDesc{font-size:23px;color:var(--muted);margin-top:6px}
+.flowNum{position:absolute;left:25px;top:20px;color:#41faf188;font-size:21px;font-weight:900}
+.arrow{text-align:center;color:var(--cyan);font-size:43px;height:10px;line-height:10px}
+#flow .note{position:absolute;top:1575px;left:110px;right:110px;text-align:center;color:var(--gold);font-size:25px}
+#value .copy{position:absolute;top:190px;left:75px;right:75px;text-align:center}
+#value .headline{font-size:67px;margin:18px 0}
+.dashboard{position:absolute;top:690px;left:105px;width:870px;height:590px;border-radius:34px;border:2px solid #41faf166;background:linear-gradient(145deg,#193a58,#0b2038);box-shadow:0 35px 100px #0007;overflow:hidden}
+.dashTop{height:75px;border-bottom:1px solid #ffffff20;display:flex;align-items:center;padding:0 30px;gap:12px}
+.dashDot{width:13px;height:13px;border-radius:50%;background:#ffffff55}
+.dashTitle{margin-right:auto;font-size:22px;color:var(--muted)}
+.dashBody{padding:34px}
+.dashHeading{font-size:30px;font-weight:900;margin-bottom:25px}
+.order{height:94px;border:1px solid #ffffff20;background:#ffffff08;border-radius:18px;margin:14px 0;display:flex;align-items:center;padding:0 24px;gap:20px}
+.orderThumb{width:58px;height:58px;border-radius:14px;background:#41faf122;display:grid;place-items:center;color:var(--cyan);font-size:29px}
+.orderName{font-size:25px;font-weight:800}
+.orderState{margin-right:auto;border-radius:12px;padding:9px 16px;background:#41faf11b;color:var(--cyan);font-size:20px}
+#value .bottom{position:absolute;top:1370px;left:100px;right:100px;text-align:center;font-size:29px;line-height:1.9;color:var(--muted)}
+#end .copy{position:absolute;top:340px;left:80px;right:80px;text-align:center}
+#end .headline{font-size:78px;line-height:1.45;margin:20px 0}
+#end .sub{font-size:31px;color:var(--muted);line-height:1.9;margin-top:30px}
+.storeMock{position:absolute;top:1050px;left:205px;width:670px;height:360px;border:2px solid #41faf166;border-radius:30px;background:linear-gradient(145deg,#193a58,#0b2038);box-shadow:0 25px 90px #0006;padding:25px}
+.storeTop{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff20;padding-bottom:20px;font-size:23px}
+.storeProducts{display:flex;gap:18px;margin-top:25px}
+.product{flex:1;height:210px;border-radius:18px;background:#ffffff0b;border:1px solid #ffffff20;padding:16px;text-align:center}
+.productArt{height:120px;border-radius:13px;background:linear-gradient(135deg,#41faf133,#ffffff08);display:grid;place-items:center;color:var(--cyan);font-size:52px}
+.productName{font-size:20px;margin-top:12px}
+.cta{display:inline-flex;align-items:center;gap:15px;margin-top:45px;padding:20px 34px;border-radius:18px;background:var(--cyan);color:var(--navy);font-size:29px;font-weight:950;box-shadow:0 15px 55px #41faf133}
+.domain{font-size:27px;color:var(--cyan);direction:ltr;margin-top:24px;font-weight:800}
+.footer{position:absolute;bottom:68px;left:80px;right:80px;text-align:center;color:#71849d;font-size:18px;letter-spacing:2px}
+</style></head>
+<body><div id="stage"><div class="glow"></div><div class="brand">OCTOOPUS</div><div class="progress"><div id="progressFill"></div></div>
+<section id="hook" class="scene"><div class="copy"><div class="kicker">یه سؤال برای شروع فروش آنلاین</div><h1 class="headline">هنوز <span class="gold">اینماد</span> نداری؟<br>پس باید صبر کنی؟</h1><div class="sub">شاید داری شروع فروشت رو بی‌دلیل عقب می‌ندازی.</div></div><div class="barrier" id="barrier"><div class="seal">e</div><div class="barrierLabel">درگاه پرداخت اینترنتی</div></div><div class="blockLine">یک مانع برای پرداخت، نه پایان راه فروش آنلاین</div></section>
+<section id="split" class="scene"><div class="copy"><div class="kicker">این دو تا یکی نیستن</div><h2 class="headline">فروشگاه اینترنتی<br><span class="accent">≠</span> درگاه پرداخت</h2><div class="sub" style="font-size:28px;color:#AAB8CC">می‌تونی فروشگاهت رو داشته باشی، حتی بدون اتصال درگاه.</div></div><div class="compare"><div class="compareCard"><div class="cardIcon">▣</div><div class="cardTitle">فروشگاه آنلاین</div><div class="cardDesc">نمایش محصول<br>ثبت سفارش<br>مدیریت مشتری</div></div><div class="compareCard dim"><div class="cardIcon">⇄</div><div class="cardTitle">درگاه پرداخت</div><div class="cardDesc">پرداخت آنلاین<br>از طریق زیرساخت بانکی</div></div></div><div class="bottom">برای شروع، لازم نیست این دو رو هم‌زمان داشته باشی.</div></section>
+<section id="flow" class="scene"><div class="copy"><div class="kicker">پس مشتری چطور پرداخت می‌کنه؟</div><h2 class="headline">یک مسیر ساده برای<br><span class="accent">ثبت سفارش و پرداخت</span></h2></div><div class="flowSteps"><div class="flowStep" id="f1"><div class="flowIcon">▧</div><div><div class="flowTitle">انتخاب محصول</div><div class="flowDesc">مشتری محصول رو به سبد خرید اضافه می‌کنه.</div></div><div class="flowNum">۰۱</div></div><div class="arrow">↓</div><div class="flowStep" id="f2"><div class="flowIcon">＋</div><div><div class="flowTitle">ثبت سفارش</div><div class="flowDesc">مبلغ نهایی و اطلاعات سفارش مشخص می‌شه.</div></div><div class="flowNum">۰۲</div></div><div class="arrow">↓</div><div class="flowStep" id="f3"><div class="flowIcon">↗</div><div><div class="flowTitle">کارت‌به‌کارت و ارسال رسید</div><div class="flowDesc">مشتری رسید پرداخت رو داخل سایت بارگذاری می‌کنه.</div></div><div class="flowNum">۰۳</div></div><div class="arrow">↓</div><div class="flowStep" id="f4"><div class="flowIcon">✓</div><div><div class="flowTitle">بررسی و تأیید فروشنده</div><div class="flowDesc">فروشنده واریز رو بررسی می‌کنه و سفارش رو آماده می‌کنه.</div></div><div class="flowNum">۰۴</div></div></div><div class="note">رسید به‌تنهایی تأیید پرداخت نیست؛ واریز باید بررسی بشه.</div></section>
+<section id="value" class="scene"><div class="copy"><div class="kicker">از پیام‌های پراکنده تا سفارش‌های منظم</div><h2 class="headline">همه‌چیز در<br><span class="accent">پنل فروشگاهت</span></h2><div class="sub" style="font-size:28px;color:#AAB8CC">محصولات، مشتری‌ها و سفارش‌ها یک‌جا مدیریت می‌شن.</div></div><div class="dashboard"><div class="dashTop"><i class="dashDot"></i><i class="dashDot"></i><i class="dashDot"></i><span class="dashTitle">پنل مدیریت فروشگاه</span></div><div class="dashBody"><div class="dashHeading">سفارش‌های اخیر</div><div class="order"><div class="orderThumb">▧</div><div class="orderName">سفارش شماره ۱۰۲۴</div><div class="orderState">در انتظار بررسی</div></div><div class="order"><div class="orderThumb">▧</div><div class="orderName">سفارش شماره ۱۰۲۳</div><div class="orderState">تأیید پرداخت</div></div><div class="order"><div class="orderThumb">▧</div><div class="orderName">سفارش شماره ۱۰۲۲</div><div class="orderState">آماده ارسال</div></div></div></div><div class="bottom">البته کارت‌به‌کارت برای شروع مناسبه؛<br>با رشد فروشگاه، بهتره روش پرداختت رو ارتقا بدی.</div></section>
+<section id="end" class="scene"><div class="copy"><div class="kicker">لازم نیست برای شروع، همه‌چیز کامل باشه</div><h2 class="headline">فروشگاهت رو<br><span class="accent">از همین امروز</span><br>راه بنداز.</h2><div class="sub">با اکتوشاپ، بدون اتصال درگاه پرداخت<br>فروشگاهت رو در کمتر از ۲۴ ساعت بساز.</div><div class="cta">مشاوره و راه‌اندازی فروشگاه <span>←</span></div><div class="domain">octoshop.ir</div></div><div class="storeMock"><div class="storeTop"><b>فروشگاه من</b><span style="color:#41FAF1">محصولات تازه</span></div><div class="storeProducts"><div class="product"><div class="productArt">◇</div><div class="productName">محصول اول</div></div><div class="product"><div class="productArt">◈</div><div class="productName">محصول دوم</div></div><div class="product"><div class="productArt">✧</div><div class="productName">محصول سوم</div></div></div></div></section>
+<div class="footer">ONLINE STORE · START SIMPLE · GROW SMART</div></div>
+<script>
+(()=>{const D=32,$=id=>document.getElementById(id),clamp=n=>Math.max(0,Math.min(1,n)),ease=n=>{n=clamp(n);return n*n*(3-2*n)},fade=(t,a,b,tail=.45)=>ease((t-a)/.3)*(1-ease((t-(b-tail))/tail)),set=(id,op,y=0,s=1)=>{const e=$(id);e.style.opacity=op.toFixed(3);e.style.transform=`translateY(${y.toFixed(1)}px) scale(${s.toFixed(3)})`};
+window.OCTO_META={duration:D};window.OCTO_EVENTS=[{name:"whoosh",t:.1},{name:"tick",t:1.2},{name:"sweep",t:4.7},{name:"pop",t:5.4},{name:"pop",t:7.3},{name:"whoosh",t:10.1},{name:"click",t:11.4},{name:"tick",t:13.8},{name:"pop",t:16.1},{name:"pop",t:18.8},{name:"ding",t:21.1},{name:"whoosh",t:24.3},{name:"sweep",t:27.5},{name:"ding",t:29.3}];
+window.renderAt=t=>{t=Math.max(0,Math.min(D,t));$("progressFill").style.width=(t/D*100)+"%";set("hook",fade(t,0,6.1));set("split",fade(t,5.8,11.1));set("flow",fade(t,10.8,21.5));set("value",fade(t,21.2,26.2));set("end",fade(t,25.9,32,.6));$("barrier").style.transform=`translateY(${Math.sin(t*1.7)*7}px) scale(${1-.08*ease((t-4.5)/1.2)})`;[1,2,3,4].forEach((n)=>{const start=11.2+(n-1)*2.25;set("f"+n,fade(t,start,start+2.5,.4),24*(1-ease((t-start)/.4)),1)});};
+window.renderAt(0);if(!new URLSearchParams(location.search).has("render")){const start=performance.now();const tick=()=>{window.renderAt(((performance.now()-start)/1000)%D);requestAnimationFrame(tick)};requestAnimationFrame(tick)}window.__ready=true})();
+</script></body></html>
