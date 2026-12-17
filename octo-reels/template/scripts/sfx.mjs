@@ -27,8 +27,8 @@ export const SFX = {
     vol: 0.72
   },
   whoosh: {
-    src: "anoisesrc=d=0.68:c=white:r=44100, highpass=f=260, lowpass=f=8500, volume=0.66, afade=t=in:st=0.01:d=0.12, afade=t=out:st=0.25:d=0.42",
-    vol: 0.78
+    src: "anoisesrc=d=0.42:c=white:r=44100, highpass=f=350, lowpass=f=5200, volume=0.48, afade=t=in:st=0.01:d=0.08, afade=t=out:st=0.16:d=0.24",
+    vol: 0.52
   },
   zap: {
     src: "aevalsrc=0.48*sin(2*PI*(1800-1050*t)*t)*exp(-8*t):d=0.38:s=44100", vol: 0.9
