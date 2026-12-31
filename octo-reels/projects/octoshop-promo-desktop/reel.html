@@ -151,11 +151,14 @@ body{direction:rtl}
  const set=(id,op,y=0,s=1,rot=0)=>{const e=$(id);e.style.opacity=op.toFixed(3);e.style.transform=`translateY(${y.toFixed(1)}px) scale(${s.toFixed(3)}) rotate(${rot.toFixed(2)}deg)`;};
  window.OCTO_META={duration:D};
  window.OCTO_EVENTS=[
-  {name:"whoosh",t:.12},{name:"pop",t:1.25},{name:"pop",t:2.15},
-  {name:"sweep",t:4.05},{name:"whoosh",t:4.35},
-  {name:"pop",t:7.05},{name:"pop",t:9.1},{name:"sweep",t:11.55},
-  {name:"whoosh",t:12.15},{name:"tick",t:15.4},{name:"ding",t:18.05},
-  {name:"whoosh",t:20.7},{name:"ding",t:23.15}
+  {name:"pop",t:0.65},
+  {name:"pop",t:2.8},
+  {name:"sweep",t:7.0},
+  {name:"whoosh",t:9.1},
+  {name:"tick",t:13.7},
+  {name:"tick",t:15.5},
+  {name:"whoosh",t:18.2},
+  {name:"tick",t:19.8}
  ];
  window.renderAt=t=>{
   t=Math.max(0,Math.min(D,t));
