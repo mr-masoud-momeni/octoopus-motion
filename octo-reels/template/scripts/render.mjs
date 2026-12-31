@@ -332,7 +332,7 @@ if (mode === "stills") {
       }
     }
     if (sfxFile) {
-      chains.push(`[${sIdx}:a]volume=0.9[sfx]`);
+      chains.push(`[${sIdx}:a]volume=0.55,afade=t=in:st=0:d=0.08[sfx]`);
       inputs.push("[sfx]");
     }
     if (!AUDIO_FILE && MUSIC_FILE) {
