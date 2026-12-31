@@ -8,7 +8,7 @@
 <style>
 :root{--navy:#08172d;--navy2:#102b49;--cyan:#41faf1;--blue:#55a9ff;--white:#f4f8ff;--muted:#9fb2c9;--line:#ffffff20;--gold:#ffc86b}
 *{box-sizing:border-box}
-html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:var(--navy);color:var(--white);font-family:Vazirmatn,sans-serif}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--navy);color:var(--white);font-family:Vazirmatn,sans-serif}\nbody{display:grid;place-items:center}\n#stage{transform-origin:center center}\nbody.preview #stage{transform:scale(var(--preview-scale,1))}
 body{direction:rtl}
 #stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:radial-gradient(ellipse at 52% 48%,#173958 0%,#0b1d35 48%,#07152a 100%)}
 #stage:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at center,#000 20%,transparent 82%)}
@@ -148,7 +148,7 @@ body{direction:rtl}
   </div>
   <div class="ctaButton" id="ctaButton">همین الان شروع کن</div>
   <svg class="cursor" id="cursor" viewBox="0 0 60 76"><path d="M5 3v58l15-15 10 25 12-5-11-24h22L5 3Z" fill="#fff" stroke="#0b1d35" stroke-width="3" stroke-linejoin="round"/></svg>
-  <div class="logoEnd">OCTOSHOP</div>
+  <div class="logoEnd" id="logoEnd">OCTOSHOP</div>
 </section>
 <div class="footer">OCTOSHOP · فروشگاه‌ساز آنلاین</div>
 </div>
