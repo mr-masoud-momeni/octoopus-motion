@@ -332,7 +332,7 @@ if (mode === "stills") {
       }
     }
     if (sfxFile) {
-      chains.push(`[${sIdx}:a]volume=0.55,afade=t=in:st=0:d=0.08[sfx]`);
+      chains.push(`[${sIdx}:a]volume=0.55,afade=t=in:st=0:d=0.08,apad=whole_dur=${DURATION.toFixed(3)},atrim=duration=${DURATION.toFixed(3)}[sfx]`);
       inputs.push("[sfx]");
     }
     if (!AUDIO_FILE && MUSIC_FILE) {
@@ -351,7 +351,7 @@ if (mode === "stills") {
     if (chains.length) args.push("-filter_complex", chains.join(";"));
     args.push("-map", "0:v", "-map", audioLabel,
       "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
-      "-shortest", sfxOutFile);
+      "-t", DURATION.toFixed(3), sfxOutFile);
     await runFfmpeg(args);
     if (silentFile !== outFile) await rm(silentFile, { force: true });
     if (sfxFile) await rm(sfxFile, { force: true });
