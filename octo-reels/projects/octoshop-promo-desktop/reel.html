@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, initial-scale=1">
+<title>معرفی فروشگاه‌ساز اکتوشاپ | Octoshop</title>
+<link rel="stylesheet" href="../../template/fonts.css">
+<style>
+:root{--navy:#08172d;--navy2:#102b49;--cyan:#41faf1;--blue:#55a9ff;--white:#f4f8ff;--muted:#9fb2c9;--line:#ffffff20;--gold:#ffc86b}
+*{box-sizing:border-box}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:var(--navy);color:var(--white);font-family:Vazirmatn,sans-serif}
+body{direction:rtl}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:radial-gradient(ellipse at 52% 48%,#173958 0%,#0b1d35 48%,#07152a 100%)}
+#stage:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at center,#000 20%,transparent 82%)}
+.glow{position:absolute;width:850px;height:850px;border-radius:50%;filter:blur(120px);background:#41faf11a;left:520px;top:100px}
+.brand{position:absolute;top:46px;right:82px;color:var(--cyan);font-size:25px;font-weight:900;letter-spacing:1px;z-index:20}
+.brand:before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--cyan);margin-left:12px;box-shadow:0 0 18px var(--cyan)}
+.progress{position:absolute;top:62px;left:82px;width:220px;height:4px;background:#ffffff20;border-radius:9px;overflow:hidden;z-index:20}
+#progressFill{height:100%;width:0;background:var(--cyan);transform-origin:right}
+.scene{position:absolute;inset:0;opacity:0;pointer-events:none}
+.kicker{font-size:24px;color:var(--cyan);font-weight:800}
+.headline{font-size:66px;line-height:1.45;font-weight:900;letter-spacing:-1.5px;margin:20px 0}
+.accent{color:var(--cyan)}
+.muted{color:var(--muted)}
+#hook .copy{position:absolute;right:170px;top:250px;width:690px}
+#hook .headline{font-size:65px}
+.invoice{position:absolute;left:185px;top:180px;width:690px;height:650px;padding:48px 54px;border-radius:26px;background:linear-gradient(145deg,#f8fbff,#dce7f3);color:#172b43;box-shadow:0 35px 100px #0008;transform:rotate(-2deg);border:1px solid #fff}
+.invoiceHead{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #d2dce8;padding-bottom:25px}
+.invoiceBrand{font-size:24px;font-weight:900;color:#183653}
+.invoiceTag{font-size:17px;color:#66788c}
+.invoiceTitle{font-size:31px;font-weight:900;margin-top:42px}
+.invoiceLine{height:1px;background:#d4deea;margin:28px 0}
+.invoiceRow{display:flex;justify-content:space-between;font-size:22px;color:#51647a}
+.invoicePrice{font-size:62px;font-weight:900;color:#122b48;text-align:center;margin-top:42px;direction:rtl}
+.invoicePrice small{font-size:23px}
+.invoiceStamp{position:absolute;left:45px;bottom:42px;border:2px solid #ef6a79;color:#ef6a79;padding:9px 18px;border-radius:9px;font-size:18px;font-weight:900;transform:rotate(-9deg)}
+.shock{position:absolute;left:130px;top:135px;font-size:95px;font-weight:900;color:var(--gold);text-shadow:0 8px 35px #ffc86b55}
+#solution .copy{position:absolute;right:135px;top:190px;width:560px}
+#solution .headline{font-size:54px}
+.storeMock{position:absolute;left:185px;top:145px;width:900px;height:600px;border:1px solid #41faf166;border-radius:24px;background:#f6f9fd;color:#1c3149;box-shadow:0 30px 90px #0008;overflow:hidden}
+.browser{height:56px;background:#e7eef6;border-bottom:1px solid #d3deea;display:flex;align-items:center;padding:0 22px;gap:9px}
+.browser i{width:11px;height:11px;border-radius:50%;background:#9aabba}
+.browser .address{margin-right:16px;direction:ltr;font:14px Arial;color:#71839a}
+.storeHeader{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 34px;border-bottom:1px solid #e5ebf2}
+.storeLogo{font-size:24px;font-weight:900;color:#173451}
+.storeNav{display:flex;gap:26px;align-items:center}
+.storeNav span{width:55px;height:9px;border-radius:6px;background:#c7d3df}
+.storeHero{height:255px;margin:28px 32px;border-radius:17px;background:linear-gradient(105deg,#d9f7f4,#eaf2fb);display:flex;align-items:center;padding:32px;gap:36px}
+.storeHeroText{flex:1}
+.storeHeroText b{display:block;width:260px;height:18px;border-radius:6px;background:#244762;margin-bottom:18px}
+.storeHeroText i{display:block;width:190px;height:11px;border-radius:6px;background:#9eb3c5;margin-bottom:12px}
+.storeHeroText em{display:block;width:120px;height:35px;border-radius:8px;background:#41cfc7;margin-top:24px}
+.productVisual{width:245px;height:190px;border-radius:16px;background:linear-gradient(145deg,#9ac8cf,#e5f0ed);display:grid;place-items:center}
+.productVisual svg{width:140px;height:140px}
+.productStrip{display:flex;gap:18px;margin:0 32px}
+.productStrip i{height:86px;flex:1;border-radius:12px;background:#eaf0f6;border:1px solid #e0e8f0}
+.phoneMock{position:absolute;left:1030px;top:230px;width:245px;height:470px;padding:10px;border-radius:34px;background:#101a2a;border:2px solid #6b829a;box-shadow:0 30px 80px #0009;transform:rotate(4deg)}
+.phoneScreen{height:100%;border-radius:25px;background:#f5f8fc;overflow:hidden;color:#1b3148}
+.phoneTop{height:30px;background:#e8eef5}
+.phoneBrand{padding:17px 14px;font-size:15px;font-weight:900}
+.phoneImage{height:180px;margin:0 12px;border-radius:13px;background:linear-gradient(145deg,#d9f7f4,#dce8f5);display:grid;place-items:center}
+.phoneImage svg{width:110px;height:110px}
+.phoneLines{padding:17px 14px}
+.phoneLines i{display:block;height:8px;background:#c5d2df;border-radius:6px;margin-bottom:10px}
+.phoneLines i:nth-child(2){width:70%}
+.phoneButton{margin:5px 14px;height:33px;border-radius:8px;background:#41cfc7}
+.benefit{position:absolute;right:800px;top:790px;width:350px;height:104px;border:1px solid #41faf166;border-radius:19px;background:linear-gradient(120deg,#173d58,#102943);display:flex;align-items:center;justify-content:center;gap:15px;box-shadow:0 18px 50px #0005}
+.benefit .check{width:38px;height:38px;border-radius:50%;background:#41faf122;color:var(--cyan);display:grid;place-items:center;font-size:24px;font-weight:900}
+.benefit strong{font-size:25px}
+#benefit2{right:420px;top:790px}
+#ctaScene .copy{position:absolute;right:220px;top:240px;width:650px}
+#ctaScene .headline{font-size:64px;line-height:1.5}
+#ctaScene .domain{font-size:57px;color:var(--cyan);font-weight:900;direction:ltr;text-align:right;margin-top:32px;letter-spacing:.5px}
+.ctaButton{position:absolute;right:230px;top:680px;width:420px;height:100px;border-radius:18px;background:linear-gradient(100deg,#41faf1,#64caff);color:#08213a;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;box-shadow:0 18px 55px #41faf144}
+.cursor{position:absolute;right:690px;top:720px;width:58px;height:72px;filter:drop-shadow(0 5px 8px #0008);z-index:10}
+.endStore{position:absolute;left:980px;top:235px;width:590px;height:390px;border-radius:22px;background:#f5f8fc;border:1px solid #41faf166;box-shadow:0 28px 90px #0008;overflow:hidden;transform-origin:center}
+.endStore .browser{height:38px}
+.endStore .storeHeader{height:53px;padding:0 22px}
+.endStore .storeLogo{font-size:18px}
+.endStore .storeHero{height:175px;margin:18px 20px;padding:18px}
+.endStore .storeHeroText b{width:180px;height:13px;margin-bottom:12px}
+.endStore .storeHeroText i{width:130px;height:8px;margin-bottom:8px}
+.endStore .storeHeroText em{height:25px;width:90px;margin-top:14px}
+.endStore .productVisual{width:165px;height:135px}
+.endStore .productVisual svg{width:95px;height:95px}
+.endStore .productStrip{margin:0 20px;gap:12px}
+.endStore .productStrip i{height:65px}
+.logoEnd{position:absolute;left:1190px;top:710px;color:var(--cyan);font-size:30px;font-weight:900;letter-spacing:1px}
+.logoEnd:before{content:"";display:inline-block;width:13px;height:13px;background:var(--cyan);border-radius:50%;margin-left:13px;box-shadow:0 0 22px var(--cyan)}
+.footer{position:absolute;bottom:42px;left:80px;right:80px;text-align:center;color:#7389a3;font-size:16px;letter-spacing:2px}
+</style>
+</head>
+<body>
+<div id="stage">
+<div class="glow"></div><div class="brand">OCTOSHOP</div>
+<div class="progress"><div id="progressFill"></div></div>
+
+<section id="hook" class="scene">
+  <div class="copy">
+    <div class="kicker">برای داشتن فروشگاه اینترنتی...</div>
+    <h1 class="headline">فروشگاه اینترنتی<br><span class="accent">= هزینه سنگین؟</span></h1>
+  </div>
+  <div class="invoice" id="invoice">
+    <div class="invoiceHead"><div class="invoiceBrand">فاکتور طراحی فروشگاه اینترنتی</div><div class="invoiceTag">پیش‌فاکتور</div></div>
+    <div class="invoiceTitle">طراحی و راه‌اندازی فروشگاه</div>
+    <div class="invoiceLine"></div>
+    <div class="invoiceRow"><span>مبلغ برآورد پروژه</span><b>---</b></div>
+    <div class="invoicePrice" id="invoicePrice">۴۸,۰۰۰,۰۰۰ <small>تومان</small></div>
+    <div class="invoiceLine"></div>
+    <div class="invoiceRow"><span>هزینه طراحی اختصاصی</span><b>محاسبه شده</b></div>
+    <div class="invoiceStamp">پیش‌فاکتور فرضی</div>
+  </div>
+  <div class="shock" id="shock">!</div>
+</section>
+
+<section id="solution" class="scene">
+  <div class="copy">
+    <div class="kicker">راه ساده‌تر هم هست</div>
+    <h2 class="headline">نه لزوماً!<br><span class="accent">با اکتوشاپ</span><br>فروشگاهت رو راه بنداز.</h2>
+  </div>
+  <div class="storeMock" id="storeMock">
+    <div class="browser"><i></i><i></i><i></i><span class="address">your-store.octoshop.ir</span></div>
+    <div class="storeHeader"><div class="storeLogo">فروشگاه شما</div><div class="storeNav"><span></span><span></span><span></span></div></div>
+    <div class="storeHero">
+      <div class="storeHeroText"><b></b><i></i><i></i><em></em></div>
+      <div class="productVisual"><svg viewBox="0 0 120 120" fill="none"><path d="M25 43h70l-7 59H32l-7-59Z" fill="#fff" stroke="#4e8996" stroke-width="3"/><path d="M43 45V32a17 17 0 0 1 34 0v13" stroke="#4e8996" stroke-width="5"/><path d="M45 65h30" stroke="#41bfc1" stroke-width="5" stroke-linecap="round"/></svg></div>
+    </div>
+    <div class="productStrip"><i></i><i></i><i></i></div>
+  </div>
+  <div class="phoneMock" id="phoneMock">
+    <div class="phoneScreen"><div class="phoneTop"></div><div class="phoneBrand">فروشگاه شما</div><div class="phoneImage"><svg viewBox="0 0 120 120" fill="none"><path d="M25 43h70l-7 59H32l-7-59Z" fill="#fff" stroke="#4e8996" stroke-width="3"/><path d="M43 45V32a17 17 0 0 1 34 0v13" stroke="#4e8996" stroke-width="5"/></svg></div><div class="phoneLines"><i></i><i></i><i></i></div><div class="phoneButton"></div></div>
+  </div>
+  <div class="benefit" id="benefit1"><span class="check">✓</span><strong>بدون نیاز به درگاه پرداخت</strong></div>
+  <div class="benefit" id="benefit2"><span class="check">✓</span><strong>تست رایگان دائمی!</strong></div>
+</section>
+
+<section id="ctaScene" class="scene">
+  <div class="copy">
+    <div class="kicker">فروشگاهت رو بساز</div>
+    <h2 class="headline">همین الان برو به<br>آدرس اکتوشاپ:</h2>
+    <div class="domain">octoshop.ir</div>
+  </div>
+  <div class="endStore" id="endStore">
+    <div class="browser"><i></i><i></i><i></i><span class="address">octoshop.ir</span></div>
+    <div class="storeHeader"><div class="storeLogo">فروشگاه شما</div><div class="storeNav"><span></span><span></span><span></span></div></div>
+    <div class="storeHero"><div class="storeHeroText"><b></b><i></i><i></i><em></em></div><div class="productVisual"><svg viewBox="0 0 120 120" fill="none"><path d="M25 43h70l-7 59H32l-7-59Z" fill="#fff" stroke="#4e8996" stroke-width="3"/><path d="M43 45V32a17 17 0 0 1 34 0v13" stroke="#4e8996" stroke-width="5"/></svg></div></div>
+    <div class="productStrip"><i></i><i></i><i></i></div>
+  </div>
+  <div class="ctaButton" id="ctaButton">همین الان شروع کن</div>
+  <svg class="cursor" id="cursor" viewBox="0 0 60 76"><path d="M5 3v58l15-15 10 25 12-5-11-24h22L5 3Z" fill="#fff" stroke="#0b1d35" stroke-width="3" stroke-linejoin="round"/></svg>
+  <div class="logoEnd">OCTOSHOP</div>
+</section>
+<div class="footer">OCTOSHOP · فروشگاه‌ساز آنلاین</div>
+</div>
+<script>
+(() => {
+ const D=25, $=id=>document.getElementById(id);
+ const clamp=n=>Math.max(0,Math.min(1,n));
+ const ease=n=>{n=clamp(n);return n*n*(3-2*n)};
+ const fade=(t,a,b,tail=.45)=>ease((t-a)/.28)*(1-ease((t-(b-tail))/tail));
+ const set=(id,op,y=0,s=1,rot=0)=>{const e=$(id);e.style.opacity=op.toFixed(3);e.style.transform=`translateY(${y.toFixed(1)}px) scale(${s.toFixed(3)}) rotate(${rot.toFixed(2)}deg)`;};
+ window.OCTO_META={duration:D};
+ window.OCTO_EVENTS=[
+  {name:"whoosh",t:.12},{name:"impact",t:1.25},{name:"pop",t:2.15},
+  {name:"sweep",t:4.05},{name:"whoosh",t:4.35},
+  {name:"pop",t:7.05},{name:"pop",t:9.1},{name:"sweep",t:11.55},
+  {name:"whoosh",t:12.15},{name:"tick",t:15.4},{name:"ding",t:18.05},
+  {name:"whoosh",t:20.7},{name:"click",t:22.45},{name:"ding",t:23.15}
+ ];
+ window.renderAt=t=>{
+  t=Math.max(0,Math.min(D,t));
+  $("progressFill").style.width=(t/D*100).toFixed(2)+"%";
+  set("hook",fade(t,0,4.45));
+  set("solution",fade(t,4.05,12.7));
+  set("ctaScene",fade(t,12.25,25,.65));
+  set("invoice",fade(t,.25,4.2,.5),20*(1-ease((t-.25)/.5)),1, -2+Math.sin(t*2)*.3);
+  const p=ease((t-1.05)/.42);
+  $("invoicePrice").style.transform=`scale(${.72+p*.28})`;
+  set("shock",fade(t,1.1,3.5,.5),-18*(1-ease((t-1.1)/.35)),1.15);
+  set("storeMock",fade(t,4.4,7.1,.5),24*(1-ease((t-4.4)/.5)),1);
+  set("phoneMock",fade(t,5.2,7.8,.5),32*(1-ease((t-5.2)/.5)),1,4);
+  set("benefit1",fade(t,7,9,.4),20*(1-ease((t-7)/.4)),1);
+  set("benefit2",fade(t,9,11,.4),20*(1-ease((t-9)/.4)),1);
+  set("endStore",fade(t,13.2,16,.5),18*(1-ease((t-13.2)/.5)),1);
+  set("ctaButton",fade(t,17.1,19.1,.4),22*(1-ease((t-17.1)/.4)),1);
+  const cursorP=ease((t-20.3)/1.5);
+  set("cursor",fade(t,20.2,23.7,.35),cursorP*34,1-cursorP*.08);
+  const click= t>=22.2 && t<23.2 ? 1+Math.sin((t-22.2)*Math.PI*5)*.08 : 1;
+  $("ctaButton").style.transform=`scale(${click})`;
+  $("ctaButton").style.boxShadow=t>=22.2&&t<23.2?"0 0 0 18px #41faf122,0 18px 55px #41faf155":"0 18px 55px #41faf144";
+  set("logoEnd",fade(t,22.6,25,.45),0);
+ };
+ window.renderAt(0);
+ if(!new URLSearchParams(location.search).has("render")){
+  const start=performance.now();
+  const preview=()=>{window.renderAt(((performance.now()-start)/1000)%D);requestAnimationFrame(preview)};
+  requestAnimationFrame(preview);
+ }
+ window.__ready=true;
+})();
+</script>
+</body>
+</html>
