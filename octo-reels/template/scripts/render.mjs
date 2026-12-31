@@ -43,7 +43,7 @@ const AUDIO_FILE = flag("audio", null);
 const MUSIC_FILE = flag("music", null);
 const TIMING_FILE = flag("timing", null);
 const MUX_AUDIO = argv.includes("--mux-audio");
-const SFX_ON = MUX_AUDIO && argv.includes("--sfx");
+const SFX_ON = argv.includes("--sfx");
 const MUX_ONLY = argv.includes("--mux-only");
 const DUMP_TIMELINE = argv.includes("--dump-timeline");
 
@@ -235,8 +235,6 @@ if (mode === "stills") {
   const framesDir = join(outDir, "frames");
   const outFile = join(outDir, flag("out", "octo-template.mp4"));
   const silentFile = join(outDir, ".silent.mp4");
-  const silentOutFile = outFile.replace(/\.mp4$/i, "-no-sfx.mp4");
-  const sfxOutFile = outFile.replace(/\.mp4$/i, "-with-sfx.mp4");
 
   if (MUX_ONLY) {
     if (!existsSync(silentFile)) {
@@ -284,16 +282,16 @@ if (mode === "stills") {
       "-pix_fmt", "yuv420p", "-movflags", "+faststart",
       silentFile,
     ]);
-    // خروجی اول: ویدئوی بدون صدا
-    await import("node:fs/promises").then(({ copyFile }) => copyFile(silentFile, silentOutFile));
-    console.log("video (no sfx):", silentOutFile);
+    // خروجی ویدئوی بدون صدا با همان نام درخواستی
+    await import("node:fs/promises").then(({ copyFile }) => copyFile(silentFile, outFile));
+    console.log("video (silent):", outFile);
   }
 
   // ---------- صدا ----------
   // ورودی‌ها: 0=ویدیو  1=صدای گوینده  2=افکت‌ها  3=موسیقی
   let sfxFile = null;
   if (SFX_ON && EVENTS.length) {
-    sfxFile = join(outDir, ".sfx.wav");
+    sfxFile = outFile.replace(/\.mp4$/i, "-sfx.wav");
     try {
       // طول افکت باید به اندازهٔ ویدیو باشد، وگرنه -shortest ویدیو را می‌بُرد
       await buildSfxTrack(EVENTS, sfxFile, DURATION + 0.5);
@@ -304,60 +302,8 @@ if (mode === "stills") {
     }
   }
 
-  if (MUX_AUDIO && (AUDIO_FILE || MUSIC_FILE || sfxFile)) {
-    const args = ["-y", "-i", silentFile];
-    let idx = 0;
-    if (AUDIO_FILE) { args.push("-i", rel(AUDIO_FILE)); idx++; }
-    if (sfxFile) { args.push("-i", sfxFile); idx++; }
-    if (MUSIC_FILE) { args.push("-i", rel(MUSIC_FILE)); idx++; }
-
-    const vIdx = AUDIO_FILE ? 1 : 0;              // ایندکس صدای گوینده
-    const sIdx = AUDIO_FILE ? 2 : 1;              // ایندکس افکت‌ها
-    const mIdx = idx;                             // ایندکس موسیقی
-    const chains = [];    // زنجیره‌های فیلتر (با ; جدا می‌شوند)
-    const inputs = [];    // لیبل‌هایی که با هم میکس می‌شوند
-    let audioLabel;
-
-    if (AUDIO_FILE) {
-      if (MUSIC_FILE) {
-        chains.push(
-          `[${mIdx}:a]volume=0.15[bed]`,
-          `[${vIdx}:a]asplit=2[voice][sc]`,
-          `[bed][sc]sidechaincompress=threshold=0.035:ratio=12:attack=10:release=320[ducked]`
-        );
-        inputs.push("[voice]", "[ducked]");
-      } else {
-        chains.push(`[${vIdx}:a]volume=1.0[voice]`);
-        inputs.push("[voice]");
-      }
-    }
-    if (sfxFile) {
-      chains.push(`[${sIdx}:a]volume=0.55,afade=t=in:st=0:d=0.08,apad=whole_dur=${DURATION.toFixed(3)},atrim=duration=${DURATION.toFixed(3)}[sfx]`);
-      inputs.push("[sfx]");
-    }
-    if (!AUDIO_FILE && MUSIC_FILE) {
-      chains.push(`[${mIdx}:a]volume=0.18[bed]`);
-      inputs.push("[bed]");
-    }
-
-    if (inputs.length > 1) {
-      chains.push(`${inputs.join("")}amix=inputs=${inputs.length}:normalize=0:duration=first,` +
-                 `loudnorm=I=-14:TP=-1.5:LRA=11[aout]`);
-      audioLabel = "[aout]";
-    } else {
-      audioLabel = inputs[0] || "0:a";
-    }
-
-    if (chains.length) args.push("-filter_complex", chains.join(";"));
-    args.push("-map", "0:v", "-map", audioLabel,
-      "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
-      "-t", DURATION.toFixed(3), outFile);
-    console.log("در حال چسباندن صدا به ویدئو...");
-    await runFfmpeg(args);
-    if (silentFile !== outFile) await rm(silentFile, { force: true });
-    if (sfxFile) await rm(sfxFile, { force: true });
-    console.log("video (with sfx):", outFile);
-  }
+  // صدا جداگانه ذخیره می‌شود؛ عمداً هیچ مرحله‌ای برای چسباندن صدا به MP4 اجرا نمی‌شود.
+  if (sfxFile) console.log("audio (separate):", sfxFile);
 }
 
 await cdp.send("Browser.close").catch(() => {});
