@@ -68,11 +68,11 @@ body{direction:rtl}
 .benefit .check{width:38px;height:38px;border-radius:50%;background:#41faf122;color:var(--cyan);display:grid;place-items:center;font-size:24px;font-weight:900}
 .benefit strong{font-size:25px}
 #benefit2{right:420px;top:790px}
-#ctaScene .copy{position:absolute;right:220px;top:240px;width:650px}
-#ctaScene .headline{font-size:64px;line-height:1.5}
-#ctaScene .domain{font-size:57px;color:var(--cyan);font-weight:900;direction:ltr;text-align:right;margin-top:32px;letter-spacing:.5px}
-.ctaButton{position:absolute;right:230px;top:680px;width:420px;height:100px;border-radius:18px;background:linear-gradient(100deg,#41faf1,#64caff);color:#08213a;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;box-shadow:0 18px 55px #41faf144}
-.cursor{position:absolute;right:690px;top:720px;width:58px;height:72px;filter:drop-shadow(0 5px 8px #0008);z-index:10}
+#ctaScene .copy{position:absolute;left:50%;top:255px;transform:translateX(-50%);width:1000px;text-align:center}
+#ctaScene .kicker{font-size:26px}
+#ctaScene .headline{font-size:68px;line-height:1.4;margin:18px 0}
+#ctaScene .domain{font-size:52px;color:var(--cyan);font-weight:900;direction:ltr;text-align:center;margin-top:18px;letter-spacing:.5px}
+.ctaButton{position:absolute;left:50%;top:690px;margin-left:-220px;width:440px;height:104px;border-radius:20px;background:linear-gradient(100deg,#41faf1,#64caff);color:#08213a;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900;box-shadow:0 18px 55px #41faf144}
 .endStore{position:absolute;left:980px;top:235px;width:590px;height:390px;border-radius:22px;background:#f5f8fc;border:1px solid #41faf166;box-shadow:0 28px 90px #0008;overflow:hidden;transform-origin:center}
 .endStore .browser{height:38px}
 .endStore .storeHeader{height:53px;padding:0 22px}
@@ -140,15 +140,7 @@ body{direction:rtl}
     <h2 class="headline">همین الان برو به<br>آدرس اکتوشاپ:</h2>
     <div class="domain">octoshop.ir</div>
   </div>
-  <div class="endStore" id="endStore">
-    <div class="browser"><i></i><i></i><i></i><span class="address">octoshop.ir</span></div>
-    <div class="storeHeader"><div class="storeLogo">فروشگاه شما</div><div class="storeNav"><span></span><span></span><span></span></div></div>
-    <div class="storeHero"><div class="storeHeroText"><b></b><i></i><i></i><em></em></div><div class="productVisual"><svg viewBox="0 0 120 120" fill="none"><path d="M25 43h70l-7 59H32l-7-59Z" fill="#fff" stroke="#4e8996" stroke-width="3"/><path d="M43 45V32a17 17 0 0 1 34 0v13" stroke="#4e8996" stroke-width="5"/></svg></div></div>
-    <div class="productStrip"><i></i><i></i><i></i></div>
-  </div>
   <div class="ctaButton" id="ctaButton">همین الان شروع کن</div>
-  <svg class="cursor" id="cursor" viewBox="0 0 60 76"><path d="M5 3v58l15-15 10 25 12-5-11-24h22L5 3Z" fill="#fff" stroke="#0b1d35" stroke-width="3" stroke-linejoin="round"/></svg>
-  <div class="logoEnd" id="logoEnd">OCTOSHOP</div>
 </section>
 <div class="footer">OCTOSHOP · فروشگاه‌ساز آنلاین</div>
 </div>
@@ -184,17 +176,13 @@ body{direction:rtl}
   set("phoneMock",fade(t,11.2,14.5,.7),20*(1-ease((t-11.2)/.8)),1,2);
   set("benefit1",fade(t,13.7,15.6,.45),12*(1-ease((t-13.7)/.6)),1);
   set("benefit2",fade(t,15.5,17.45,.45),12*(1-ease((t-15.5)/.6)),1);
-  set("endStore",fade(t,18.1,21.8,.7),14*(1-ease((t-18.1)/.8)),1);
   $("ctaScene").querySelector(".copy").style.opacity=fade(t,18.2,22.4,.6).toFixed(3);
-  $("ctaScene").querySelector(".copy").style.transform=`translateY(${(14*(1-ease((t-18.2)/.8))).toFixed(1)}px)`;
-  $("ctaScene").querySelector(".domain").style.opacity=fade(t,20,22.6,.5).toFixed(3);
-  set("ctaButton",fade(t,21.3,25,.65),14*(1-ease((t-21.3)/.8)),1);
-  const cursorP=ease((t-22.8)/1.1);
-  set("cursor",fade(t,22.7,24.6,.35),cursorP*22,1-cursorP*.04);
-  const click= t>=23.7 && t<24.5 ? 1+Math.sin((t-23.7)*Math.PI*3)*.045 : 1;
+  $("ctaScene").querySelector(".copy").style.transform=`translateX(-50%) translateY(${(10*(1-ease((t-18.2)/.8))).toFixed(1)}px)`;
+  $("ctaScene").querySelector(".domain").style.opacity=fade(t,19.8,22.2,.55).toFixed(3);
+  set("ctaButton",fade(t,21.2,25,.65),10*(1-ease((t-21.2)/.8)),1);
+  const click= t>=23.7 && t<24.5 ? 1+Math.sin((t-23.7)*Math.PI*3)*.035 : 1;
   $("ctaButton").style.transform=`scale(${click})`;
-  $("ctaButton").style.boxShadow=t>=22.2&&t<23.2?"0 0 0 18px #41faf122,0 18px 55px #41faf155":"0 18px 55px #41faf144";
-  set("logoEnd",fade(t,22.6,25,.45),0);
+  $("ctaButton").style.boxShadow=t>=23.7&&t<24.5?"0 0 0 14px #41faf122,0 18px 55px #41faf155":"0 18px 55px #41faf144";
  };
  window.renderAt(0);
  if(!new URLSearchParams(location.search).has("render")){
