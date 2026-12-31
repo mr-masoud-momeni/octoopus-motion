@@ -351,11 +351,12 @@ if (mode === "stills") {
     if (chains.length) args.push("-filter_complex", chains.join(";"));
     args.push("-map", "0:v", "-map", audioLabel,
       "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
-      "-t", DURATION.toFixed(3), sfxOutFile);
+      "-t", DURATION.toFixed(3), outFile);
+    console.log("در حال چسباندن صدا به ویدئو...");
     await runFfmpeg(args);
     if (silentFile !== outFile) await rm(silentFile, { force: true });
     if (sfxFile) await rm(sfxFile, { force: true });
-    console.log("video (with sfx):", sfxOutFile);
+    console.log("video (with sfx):", outFile);
   }
 }
 
